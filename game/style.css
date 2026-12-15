@@ -1,0 +1,68 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(1100px 520px at 18% -10%, #2e7d5b 0%, transparent 60%),
+    radial-gradient(900px 500px at 88% -6%, #b7791f 0%, transparent 55%),
+    linear-gradient(160deg, #0d2b21, #123a2a 55%, #0a2018);
+  color: #fdf6df; min-height: 100vh; padding: 14px 18px 10px;
+}
+#wrap { max-width: 1240px; margin: 0 auto; }
+#hud { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; }
+#brand h1 { font-size: 34px; letter-spacing: 2px; line-height: 1.02; color: #ffe9a8;
+  text-shadow: 0 2px 0 #7a4d00, 0 4px 14px rgba(0,0,0,.55); }
+#brand h1 span { color: #7fe3b1; }
+#tagline { font-style: italic; color: #d8ecc9; margin-top: 5px; font-size: 15px; }
+#stats { display: flex; gap: 10px; }
+.stat { background: rgba(255,248,220,.09); border: 1px solid rgba(255,233,168,.45);
+  border-radius: 12px; padding: 7px 14px; text-align: center; min-width: 86px; }
+.stat label { display: block; font-size: 10px; letter-spacing: 2px; color: #cfe8bd; }
+.stat strong { font-size: 24px; color: #fff7dd; font-variant-numeric: tabular-nums; }
+.stat.big { background: linear-gradient(180deg, #ffb52e, #e07b12); border-color: #ffe9a8; }
+.stat.big label { color: #5b3200; font-weight: bold; }
+.stat.big strong { font-size: 38px; color: #fffdf4; text-shadow: 0 2px 0 rgba(91,50,0,.5); }
+#clock.low { color: #ff8a7a; }
+#sceneBar { display: flex; align-items: center; gap: 16px; margin: 12px 0 8px; }
+#sceneTabs { display: flex; gap: 8px; }
+.tab { font-family: inherit; cursor: pointer; border-radius: 999px; padding: 7px 16px;
+  border: 1px solid rgba(255,233,168,.55); background: rgba(0,0,0,.28); color: #f3e9c8;
+  font-size: 14px; letter-spacing: .4px; }
+.tab.active { background: #ffe9a8; color: #43300a; font-weight: bold; }
+.tab.done { border-color: #7fe3b1; color: #7fe3b1; }
+.tab.done.active { background: #7fe3b1; color: #0d2b21; }
+#sceneName { font-size: 19px; font-style: italic; color: #ffe9a8; flex: 1; text-align: center; }
+#tools { display: flex; gap: 8px; }
+#tools button { font-family: inherit; cursor: pointer; border-radius: 10px; padding: 8px 13px;
+  border: 1px solid rgba(127,227,177,.6); background: rgba(13,60,42,.85); color: #eafff2; font-size: 14px; }
+#tools button:hover { background: rgba(24,96,66,.95); }
+#tools button:disabled { opacity: .45; cursor: default; }
+#board { position: relative; display: flex; gap: 14px; justify-content: center; align-items: flex-start; }
+.panel { background: #fdf6df; padding: 8px 8px 6px; border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.55), inset 0 0 0 2px #c9a24d; }
+.panel figcaption { color: #5b4322; font-size: 12px; letter-spacing: 3px; font-weight: bold;
+  text-align: center; padding: 1px 0 6px; }
+.panel canvas { display: block; width: 560px; height: 420px; border-radius: 8px; cursor: crosshair; }
+#vsBadge { align-self: center; width: 46px; height: 46px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 35% 30%, #ffd970, #e07b12); color: #fffdf4;
+  font-size: 30px; font-weight: bold; display: grid; place-items: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,.5); border: 2px solid #ffe9a8; }
+#banner { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+#banner[hidden] { display: none; }
+#banner .card { background: rgba(10,32,24,.92); border: 2px solid #ffe9a8; border-radius: 18px;
+  padding: 26px 44px; text-align: center; box-shadow: 0 18px 44px rgba(0,0,0,.6); }
+#banner h2 { font-size: 38px; color: #ffe9a8; letter-spacing: 1px; }
+#banner p { font-size: 18px; color: #eafff2; margin-top: 6px; }
+#banner button { margin-top: 14px; font-family: inherit; font-size: 17px; cursor: pointer;
+  background: #ffb52e; color: #43300a; border: 0; border-radius: 999px; padding: 10px 26px;
+  font-weight: bold; pointer-events: auto; }
+#foot { display: flex; align-items: center; gap: 18px; margin-top: 10px; }
+#dots { display: flex; gap: 7px; }
+.dot { width: 17px; height: 17px; border-radius: 50%; border: 2px solid rgba(255,233,168,.75);
+  background: transparent; }
+.dot.on { background: radial-gradient(circle at 35% 30%, #b8ffd6, #22b573);
+  border-color: #b8ffd6; box-shadow: 0 0 10px rgba(127,227,177,.8); }
+#message { font-size: 16px; color: #fdf6df; flex: 1; }
+#keys { font-size: 13px; color: #b9d6a8; }
+#keys b { color: #ffe9a8; }
+.shake { animation: shake .32s ease; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
