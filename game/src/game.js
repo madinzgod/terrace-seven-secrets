@@ -87,7 +87,7 @@ function startWorld(i, keepScore = true) {
   state.seconds = world().seconds; state.playing = true; state.hintAt = null;
   if (!keepScore) { state.score = 0; state.hints = 3; state.done = [false, false, false]; }
   $("banner").hidden = true;
-  say(`Nine small thefts hide in ${world().name.split("— ")[1]}. Click either picture where they disagree.`);
+  say(`${world().diffs.length} small thefts hide in ${world().name.split("— ")[1]}. Click either picture where they disagree.`);
   render();
 }
 
@@ -205,7 +205,7 @@ WORLDS.forEach((w, i) => {
 
 window.addEventListener("keydown", (ev) => {
   const k = ev.key.toLowerCase();
-  if (k >= "1" && k <= "3") startWorld(Number(k) - 1);
+  if (k >= "1" && k <= String(WORLDS.length)) startWorld(Number(k) - 1);
   else if (k === "h") useHint();
   else if (k === "b" && !ev.repeat) blinkOn();
   else if (k === "r") startWorld(state.world);
@@ -237,8 +237,9 @@ window.__terrace = {
     if (name === "cover") { startWorld(0, false); find([2, 4, 6, 7]); state.score = 480; state.streak = 4; state.seconds = 83; }
     if (name === "reef") { startWorld(1); state.done[0] = true; find([2, 5, 6, 7]); state.score = 1640; state.streak = 3; state.seconds = 74; }
     if (name === "oasis") { startWorld(2); state.done = [true, true, false]; find([0, 2, 4, 7, 8]); state.score = 2980; state.streak = 5; state.seconds = 61; }
-    if (name === "win") { startWorld(2); state.done = [true, true, false];
-      find([0, 1, 2, 3, 4, 5, 6, 7, 8]); state.score = 3910; state.seconds = 47; finishWorld(); }
+    if (name === "market") { startWorld(3); state.done = [true, true, true, false]; find([0, 2, 4, 7]); state.score = 4120; state.streak = 4; state.seconds = 68; }
+    if (name === "win") { startWorld(3); state.done = [true, true, true, false];
+      find([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]); state.score = 5210; state.seconds = 47; finishWorld(); }
     state.playing = name !== "win";
     render();
   },

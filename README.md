@@ -4,12 +4,12 @@
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/madinzgod/terrace-seven-secrets/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/madinzgod/terrace-seven-secrets/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 
-**The Terrace Keeps Seven Secrets** — a spot-the-difference game in three
+**The Terrace Keeps Seven Secrets** — a spot-the-difference game in four
 painted worlds, drawn entirely in code on canvas: a flooded rice terrace
 at dawn (scarecrow, buffalo, kite, ducklings), a coral reef that keeps a
 ledger (a turtle, an octopus in a bowler hat, a treasure chest), and an
 oasis at last light (camel, lanterns, a fox with a white tail tip). Each
-world hides nine small thefts — 27 differences in all — against a
+world hides nine or ten small thefts — 37 differences in all — against a
 two-minute clock. Found differences ring green on BOTH pictures with a
 check badge, the big orange counter always says how many are still
 hiding, and a row of dots audits your progress. A wrong click costs five
@@ -17,7 +17,7 @@ seconds and breaks your streak, but the game tells you honestly whether
 you were warm or cold. Streaks multiply every find, the hint loupe glows
 over one hiding place for 40 points, and holding blink-compare flashes
 the original over the copy so stubborn differences jump out. Clear all
-three worlds for a final score and a rank, from Gentle Wanderer to Eagle
+four worlds for a final score and a rank, from Gentle Wanderer to Eagle
 of the Terrace. Synthesized chimes, no audio files, no network, no build
 step.
 

@@ -338,6 +338,54 @@ function drawOasis(c, copy) {
   for (let i = 0; i < 5; i++) ell(c, 300 + i * 22, 404 - (i % 2) * 5, 5, 3, "rgba(160,90,30,.55)", 0.4);
 }
 
+/* ---------- World 4: the night market ---------- */
+function drawMarket(c, copy) {
+  c.fillStyle = grad(c, 0, H, [[0, "#1d2a5e"], [0.5, "#3a3f7d"], [1, "#6b4a7a"]]);
+  c.fillRect(0, 0, W, H);
+  for (let i = 0; i < 40; i++) circ(c, (i * 137) % W, (i * 53) % 150, 1.6, "rgba(255,255,255,.8)");
+  circ(c, 496, 52, 26, "#fdf6df"); circ(c, copy ? 496 : 484, 44, 22, "#232c63"); // theft 1: moon fills
+  // string lights
+  for (let s = 0; s < 3; s++) {
+    c.strokeStyle = "rgba(0,0,0,.5)"; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(0, 70 + s * 44); c.quadraticCurveTo(280, 118 + s * 44, 560, 70 + s * 44); c.stroke();
+    for (let i = 0; i < 12; i++) {
+      const t = i / 11, x = t * 560, y = (1 - t) * (1 - t) * (70 + s * 44) + 2 * (1 - t) * t * (118 + s * 44) + t * t * (70 + s * 44);
+      const off = copy && s === 1 && i === 5;              // theft 2: a bulb went out
+      circ(c, x, y + 8, 5, off ? "#555" : ["#ffd23e", "#ff7b6b", "#7be0a3", "#6bc5ff"][i % 4]);
+    }
+  }
+  // stalls
+  const stall = (x, roof, goods) => {
+    poly(c, [[x - 8, 210], [x + 78, 210], [x + 62, 176], [x + 8, 176]], roof);
+    c.fillStyle = "#8a5a33"; c.fillRect(x, 210, 70, 110);
+    c.fillStyle = "#a06a3d"; c.fillRect(x - 4, 262, 78, 12);
+    goods(x);
+  };
+  stall(40, "#e74c3c", (x) => { for (let i = 0; i < 6; i++) circ(c, x + 12 + i * 10, 252, 6, "#ff9f2e"); });
+  stall(180, copy ? "#2e9e6b" : "#2470c9", (x) => { for (let i = 0; i < 5; i++) ell(c, x + 12 + i * 12, 252, 6, 8, "#c94f7c"); }); // theft 3: roof colour
+  stall(320, "#f2b134", (x) => { for (let i = 0; i < (copy ? 3 : 5); i++) circ(c, x + 12 + i * 12, 252, 6, "#7be0a3"); }); // theft 4: melons taken
+  stall(450, "#7d4fc9", (x) => { c.fillStyle = "#ffd23e"; c.fillRect(x + 8, 236, 20, 24); c.fillStyle = "#ff7b6b"; c.fillRect(x + 36, 236, 20, 24); });
+  if (!copy) { poly(c, [[150, 150], [168, 150], [159, 132]], "#ffd23e"); } // theft 5: pennant gone
+  // cat on crates
+  c.fillStyle = "#6e4525"; c.fillRect(120, 330, 56, 44); c.fillRect(132, 296, 44, 36);
+  ell(c, 154, 288, 20, 12, "#3a3a44"); circ(c, 172, 278, 10, "#3a3a44");
+  poly(c, [[166, 272], [168, 260], [174, 270]], "#3a3a44"); poly(c, [[176, 270], [182, 260], [184, 272]], "#3a3a44");
+  circ(c, 175, 277, 2, copy ? "#3a3a44" : "#ffd23e");     // theft 6: cat eye shut
+  // lanterns on poles
+  for (const x of [24, 536]) { line(c, x, 420, x, 300, "#4a3220", 6); }
+  ell(c, 24, 282, 14, 18, "#ff7b6b");
+  if (!copy) ell(c, 536, 282, 14, 18, "#ffd23e");         // theft 7: lantern missing
+  // ground + rug + pots
+  c.fillStyle = "#4a3560"; c.fillRect(0, 374, W, 46);
+  poly(c, [[240, 392], [360, 392], [380, 414], [222, 414]], copy ? "#7d3c5e" : "#c94f7c"); // theft 8: rug colour
+  ell(c, 430, 398, 14, 10, "#b5651d"); ell(c, 462, 402, 11, 8, "#cd7f32");
+  if (!copy) ell(c, 496, 398, 12, 9, "#b5651d");          // theft 9: a pot taken
+  // sign
+  c.fillStyle = "#fdf6df"; c.fillRect(238, 128, 84, 26);
+  c.fillStyle = "#7d3c5e"; c.font = "bold 15px sans-serif"; c.textAlign = "center";
+  c.fillText(copy ? "PASAR" : "PASAR!", 280, 146);         // theft 10: sign lost its !
+}
+
 const WORLDS = [
   {
     id: "terrace", tab: "🌾 1 · Terrace", name: "World 1 — The Rice Terrace at Dawn",
@@ -382,6 +430,22 @@ const WORLDS = [
       { x: 340, y: 390, r: 28, label: "a pot was taken" },
       { x: 96, y: 214, r: 30, label: "the cactus flower was picked" },
       { x: 188, y: 382, r: 28, label: "the fox lost his white tail tip" },
+    ],
+  },
+  {
+    id: "market", tab: "🏮 4 · Market", name: "World 4 — The Night Market",
+    draw: drawMarket, seconds: 120,
+    diffs: [
+      { x: 496, y: 52, r: 36, label: "the moon filled in" },
+      { x: 255, y: 140, r: 24, label: "a string bulb went out" },
+      { x: 215, y: 193, r: 36, label: "the stall roof changed colour" },
+      { x: 368, y: 252, r: 30, label: "two melons were taken" },
+      { x: 159, y: 141, r: 24, label: "the pennant vanished" },
+      { x: 175, y: 277, r: 22, label: "the cat shut one eye" },
+      { x: 536, y: 282, r: 30, label: "a lantern went missing" },
+      { x: 300, y: 403, r: 36, label: "the rug changed colour" },
+      { x: 496, y: 398, r: 26, label: "a clay pot was taken" },
+      { x: 280, y: 141, r: 34, label: "the sign lost its exclamation" },
     ],
   },
 ];

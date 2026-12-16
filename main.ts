@@ -30,4 +30,4 @@ if (dossier.length > DOSSIER_LIMIT) {
   throw new Error(`terrace-seven-secrets: dossier is ${dossier.length} bytes, over the 1.5 MiB cap`);
 }
 writeFileSync(join(out, "dossier.json"), dossier);
-console.log(`terrace-seven-secrets: three worlds shipped, dossier ${dossier.length} bytes, 27 secrets inside`);
+console.log(`terrace-seven-secrets: four worlds shipped, dossier ${dossier.length} bytes, 37 secrets inside`);
