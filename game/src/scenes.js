@@ -380,6 +380,13 @@ function drawMarket(c, copy) {
   poly(c, [[240, 392], [360, 392], [380, 414], [222, 414]], copy ? "#7d3c5e" : "#c94f7c"); // theft 8: rug colour
   ell(c, 430, 398, 14, 10, "#b5651d"); ell(c, 462, 402, 11, 8, "#cd7f32");
   if (!copy) ell(c, 496, 398, 12, 9, "#b5651d");          // theft 9: a pot taken
+  // shoppers (silhouettes with bags)
+  for (const [x, col] of [[96, "#2c2c38"], [292, "#38304a"], [404, "#2c3844"]]) {
+    circ(c, x, 316, 9, col); ell(c, x, 348, 13, 24, col);
+    c.fillStyle = "#c94f7c"; c.fillRect(x + 12, 340, 12, 16);
+  }
+  // hanging lanterns row
+  for (let i = 0; i < 7; i++) ell(c, 60 + i * 72, 238 + (i % 2) * 10, 9, 12, ["#ff7b6b", "#ffd23e", "#7be0a3"][i % 3]);
   // sign
   c.fillStyle = "#fdf6df"; c.fillRect(238, 128, 84, 26);
   c.fillStyle = "#7d3c5e"; c.font = "bold 15px sans-serif"; c.textAlign = "center";
