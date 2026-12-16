@@ -46,3 +46,5 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 Four worlds: rice terrace, reef, oasis, night market.
 
 Iteration v7: polish pass.
+
+Iteration v8: polish pass.
