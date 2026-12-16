@@ -9,7 +9,8 @@ painted worlds, drawn entirely in code on canvas: a flooded rice terrace
 at dawn (scarecrow, buffalo, kite, ducklings), a coral reef that keeps a
 ledger (a turtle, an octopus in a bowler hat, a treasure chest), and an
 oasis at last light (camel, lanterns, a fox with a white tail tip). Each
-world hides nine or ten small thefts — 37 differences in all — against a
+world hides nine or ten small thefts — 37 differences in all, from a
+stolen cloud to a night-market sign that lost its exclamation — against a
 two-minute clock. Found differences ring green on BOTH pictures with a
 check badge, the big orange counter always says how many are still
 hiding, and a row of dots audits your progress. A wrong click costs five
